@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thrift Lane - Premium Thrift T-Shirts Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Playfair Display and Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0A1E15',      /* Card Deep Dark Green */
+                            green: '#143024',     /* Premium Forest Green */
+                            accent: '#204E3A',    /* Lighter Green Pattern accent */
+                            gold: '#D4AF37',      /* Elegant Gold */
+                            goldDark: '#B8860B',  /* Darker Gold */
+                            lightBg: '#F5F7F6',   /* Soft Light Gray-Green */
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA7C11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-pattern-top {
+            background-image: linear-gradient(135deg, transparent 46%, rgba(212, 175, 55, 0.15) 47%, rgba(212, 175, 55, 0.15) 53%, transparent 54%);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-brand-lightBg font-sans text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Top Promo Bar -->
+    <div class="bg-brand-dark text-white text-xs py-2 px-4 text-center border-b border-brand-gold/20 flex justify-between items-center px-4 md:px-12">
+        <span class="hidden md:inline-block"><i class="fa-solid fa-location-dot text-brand-gold mr-1"></i> New Ranip, Ahmedabad</span>
+        <span class="mx-auto md:mx-0 font-medium tracking-wider text-brand-gold"><i class="fa-solid fa-fire mr-1"></i> EXCLUSIVE THRIFT T-SHIRTS DROP! FAST DELIVERY</span>
+        <span class="hidden md:inline-block"><i class="fa-brands fa-instagram text-brand-gold mr-1"></i> @thriftlane_clothes</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-brand-gold/30 shadow-lg py-4 px-4 md:px-12 flex justify-between items-center">
+        <!-- Brand Logo & Name -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+            <div class="w-12 h-12 rounded-full border border-brand-gold flex items-center justify-center bg-brand-green/80 p-1">
+                <!-- Inline SVG of Hanger Logo from Card -->
+                <svg viewBox="0 0 100 100" class="w-10 h-10 text-brand-gold fill-none stroke-current" stroke-width="3">
+                    <!-- Hanger Hook -->
+                    <path d="M50,42 C50,25 65,25 58,15 C52,5 45,15 48,25 C49,30 50,33 50,42" stroke-linecap="round"></path>
+                    <!-- Hanger Body -->
+                    <path d="M50,42 L15,70 C15,70 18,73 22,71 L78,71 C82,73 85,70 85,70 L50,42 Z" stroke-linejoin="round" stroke-linecap="round"></path>
+                    <line x1="28" y1="71" x2="72" y2="71" stroke-width="4"></line>
+                </svg>
+            </div>
+            <div>
+                <h1 class="font-serif text-xl md:text-2xl font-bold tracking-wide text-white leading-none">THRIFT LANE</h1>
+                <p class="text-[9px] uppercase tracking-[0.25em] text-brand-gold font-semibold">C L O T H E S</p>
+            </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-white font-medium text-sm">
+            <button onclick="navigate('home')" class="hover:text-brand-gold transition-colors duration-200">Home</button>
+            <button onclick="navigate('shop')" class="hover:text-brand-gold transition-colors duration-200">Explore T-Shirts</button>
+            <button onclick="navigate('about')" class="hover:text-brand-gold transition-colors duration-200">Our Story</button>
+            <button onclick="navigate('contact')" class="hover:text-brand-gold transition-colors duration-200">Contact Us</button>
+        </nav>
+
+        <!-- Right Utilities (Cart, Contact Action) -->
+        <div class="flex items-center gap-4">
+            <!-- Custom Cart Button -->
+            <button onclick="toggleCart()" class="relative bg-brand-green border border-brand-gold hover:bg-brand-accent p-2.5 rounded-full text-brand-gold transition-all duration-300 shadow-md">
+                <i class="fa-solid fa-bag-shopping text-lg"></i>
+                <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white font-bold text-xs rounded-full w-5 h-5 flex items-center justify-center shadow-md">0</span>
+            </button>
+            
+            <!-- Quick Contact Call Button -->
+            <a href="tel:+918799048085" class="hidden sm:flex items-center gap-2 bg-brand-gold hover:bg-brand-goldDark text-brand-dark px-4 py-2 rounded-full font-bold text-xs transition-all duration-300 shadow-lg">
+                <i class="fa-solid fa-phone"></i> Call Tushar
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        
+        <!-- SECTION 1: HERO CONTAINER (HOME PAGE) -->
+        <section id="section-home" class="relative bg-brand-dark text-white overflow-hidden py-12 md:py-24 px-4 md:px-12 border-b-4 border-brand-gold">
+            <!-- Background Decorative Stripes (Similar to card yellow bars) -->
+            <div class="absolute top-8 left-8 flex gap-1.5 opacity-20 transform -rotate-12">
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+            </div>
+            <div class="absolute bottom-8 right-8 flex gap-1.5 opacity-20 transform -rotate-12">
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+                <div class="w-12 h-3 bg-brand-gold rounded-sm"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+                <div class="space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-green border border-brand-gold/50 text-brand-gold text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-star text-xs"></i> 100% Premium Thrift Collectibles
+                    </span>
+                    <h2 class="font-serif text-4xl md:text-6xl font-extrabold leading-tight text-white">
+                        Wear Unique. <br>
+                        <span class="gold-gradient-text">Define Your Vibe.</span>
+                    </h2>
+                    <p class="text-gray-300 text-base md:text-lg max-w-lg mx-auto lg:mx-0">
+                        Thrift Lane se premium, high-quality handpicked imported t-shirts jo aapko dilaayein sabse alag look. Limited stock available!
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
+                        <button onclick="scrollToProducts()" class="bg-brand-gold hover:bg-brand-goldDark text-brand-dark font-bold px-8 py-3.5 rounded-xl shadow-xl hover:shadow-brand-gold/20 hover:scale-105 transition-all duration-300 flex items-center gap-2">
+                            <i class="fa-solid fa-bag-shopping"></i> Shop Now
+                        </button>
+                        <a href="https://instagram.com/thriftlane_clothes" target="_blank" class="border border-brand-gold hover:bg-brand-green/50 text-brand-gold font-semibold px-6 py-3.5 rounded-xl transition-all duration-300 flex items-center gap-2">
+                            <i class="fa-brands fa-instagram"></i> Instagram Drop
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Featured Interactive T-Shirt Preview Panel -->
+                <div class="relative flex justify-center">
+                    <!-- Elegant Frame resembling card layout -->
+                    <div class="bg-brand-green border-2 border-brand-gold rounded-3xl p-6 shadow-2xl max-w-md w-full relative">
+                        <!-- Card Corners Dots -->
+                        <div class="absolute top-4 right-4 flex flex-col gap-1 items-end">
+                            <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-brand-gold/40"></span><span class="w-1.5 h-1.5 rounded-full bg-brand-gold/40"></span><span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span></div>
+                            <div class="flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-brand-gold/40"></span><span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span><span class="w-1.5 h-1.5 rounded-full bg-brand-gold/40"></span></div>
+                        </div>
+                        
+                        <!-- Main Product Feature Frame -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-inner h-80 flex items-center justify-center relative group">
+                            <img id="hero-shirt-img" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&q=80&w=800" alt="Premium T-Shirt" class="object-contain h-full w-full p-4 transition-transform duration-500 group-hover:scale-110">
+                            <div class="absolute bottom-3 left-3 bg-brand-dark/90 px-3 py-1.5 rounded-lg border border-brand-gold/50 text-brand-gold text-xs font-semibold">
+                                <span id="hero-shirt-name">H-Star Beige Varsity Tee</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Selection Thumbnails -->
+                        <div class="grid grid-cols-4 gap-2 mt-4">
+                            <button onclick="changeHeroProduct(0)" class="border border-brand-gold/50 rounded-lg p-1 bg-white hover:border-brand-gold transition duration-200">
+                                <div class="h-10 bg-gray-100 rounded overflow-hidden flex items-center justify-center">
+                                    <svg viewBox="0 0 100 100" class="w-8 h-8 text-yellow-600 fill-current"><polygon points="50,15 63,38 89,38 68,54 76,80 50,65 24,80 32,54 11,38 37,38"/></svg>
+                                </div>
+                            </button>
+                            <button onclick="changeHeroProduct(1)" class="border border-brand-gold/50 rounded-lg p-1 bg-white hover:border-brand-gold transition duration-200">
+                                <div class="h-10 bg-gray-100 rounded overflow-hidden flex items-center justify-center">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-700 text-lg"></i>
+                                </div>
+                            </button>
+                            <button onclick="changeHeroProduct(2)" class="border border-brand-gold/50 rounded-lg p-1 bg-white hover:border-brand-gold transition duration-200">
+                                <div class="h-10 bg-gray-100 rounded overflow-hidden flex items-center justify-center">
+                                    <i class="fa-solid fa-cubes text-emerald-800 text-lg"></i>
+                                </div>
+                            </button>
+                            <button onclick="changeHeroProduct(3)" class="border border-brand-gold/50 rounded-lg p-1 bg-white hover:border-brand-gold transition duration-200">
+                                <div class="h-10 bg-gray-100 rounded overflow-hidden flex items-center justify-center">
+                                    <i class="fa-solid fa-dragon text-red-600 text-lg"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS / HIGHLIGHTS BAR -->
+        <section class="bg-brand-green py-6 px-4 md:px-12 text-white border-b border-brand-gold/20">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="border-r border-brand-gold/20 last:border-none py-2">
+                    <h3 class="text-2xl md:text-3xl font-serif font-bold text-brand-gold">100%</h3>
+                    <p class="text-xs text-gray-300">Sanitized & Handpicked</p>
+                </div>
+                <div class="border-r border-brand-gold/20 last:border-none py-2">
+                    <h3 class="text-2xl md:text-3xl font-serif font-bold text-brand-gold">Unique</h3>
+                    <p class="text-xs text-gray-300">One Piece Per Design Only</p>
+                </div>
+                <div class="border-r border-brand-gold/20 last:border-none py-2">
+                    <h3 class="text-2xl md:text-3xl font-serif font-bold text-brand-gold">Premium</h3>
+                    <p class="text-xs text-gray-300">Imported Streetwear</p>
+                </div>
+                <div class="border-r border-brand-gold/20 last:border-none py-2">
+                    <h3 class="text-2xl md:text-3xl font-serif font-bold text-brand-gold">India Wide</h3>
+                    <p class="text-xs text-gray-300">Super Fast Shipping</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCT EXPLORATION SECTION -->
+        <section id="shop-section" class="py-16 px-4 md:px-12 max-w-7xl mx-auto">
+            <div class="text-center space-y-3 mb-12">
+                <span class="text-brand-goldDark font-bold text-sm uppercase tracking-widest block">Featured Collection</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-brand-dark">Exclusive Premium T-Shirts Drop</h2>
+                <div class="w-24 h-1 bg-brand-gold mx-auto rounded-full"></div>
+                <p class="text-gray-600 max-w-lg mx-auto text-sm">Har ek t-shirt single-piece exclusive thrift item hai. Jo sold out ho gaya, wo wapas nahi aayega!</p>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-none w-full md:w-auto">
+                    <button onclick="filterProducts('all')" id="btn-filter-all" class="px-5 py-2 rounded-xl text-xs font-bold transition-all duration-300 bg-brand-dark text-white shadow-sm">All Drops</button>
+                    <button onclick="filterProducts('vintage')" id="btn-filter-vintage" class="px-5 py-2 rounded-xl text-xs font-bold transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Vintage & Varsity</button>
+                    <button onclick="filterProducts('patterned')" id="btn-filter-patterned" class="px-5 py-2 rounded-xl text-xs font-bold transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Monogram & Patterns</button>
+                    <button onclick="filterProducts('streetwear')" id="btn-filter-streetwear" class="px-5 py-2 rounded-xl text-xs font-bold transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200">Urban Streetwear</button>
+                </div>
+                <div class="text-xs text-gray-500 font-medium">
+                    Showing <span id="displayed-count" class="text-brand-dark font-bold">5</span> Premium Designs
+                </div>
+            </div>
+
+            <!-- T-Shirts Grid (Rendered Dynamically via JS based on images uploaded) -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products dynamically inserted here -->
+            </div>
+        </section>
+
+        <!-- EXCLUSIVE CARD ACCENT AREA -->
+        <section class="bg-gradient-to-br from-brand-dark to-brand-green text-white py-16 px-4 md:px-12 relative overflow-hidden">
+            <!-- Background design details matching card -->
+            <div class="absolute top-0 left-0 w-full h-2 card-pattern-top bg-brand-gold"></div>
+            <div class="absolute bottom-4 right-4 flex gap-1.5 opacity-10">
+                <div class="w-10 h-2 bg-brand-gold rounded-sm"></div>
+                <div class="w-10 h-2 bg-brand-gold rounded-sm"></div>
+                <div class="w-10 h-2 bg-brand-gold rounded-sm"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10 relative z-10">
+                <div class="space-y-4 max-w-xl text-center md:text-left">
+                    <h3 class="font-serif text-2xl md:text-4xl font-bold text-white leading-tight">
+                        Visit Our Physical Store in Ahmedabad!
+                    </h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Aap humari shop par aakar khud kapde check karke le sakte hain. Humare pass premium oversized tees, jackets aur archival streetwear ka customized collection rehta hai.
+                    </p>
+                    <div class="inline-flex items-center gap-3 bg-brand-green/80 border border-brand-gold/30 p-3 rounded-xl text-xs text-left">
+                        <i class="fa-solid fa-location-dot text-brand-gold text-xl"></i>
+                        <div>
+                            <span class="font-bold text-white block">Shop Address</span>
+                            <span class="text-gray-300">Shop No. 20, Akash Complex, Near Manki Circle, New Ranip, Ahmedabad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital representation of the business card -->
+                <div class="w-full max-w-sm bg-brand-dark border-2 border-brand-gold rounded-2xl p-6 shadow-2xl relative">
+                    <!-- Top accent line -->
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-brand-gold"></div>
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="font-serif text-lg font-bold text-white tracking-wide block">THRIFT LANE</span>
+                            <span class="text-[8px] uppercase tracking-[0.25em] text-brand-gold font-bold block">C L O T H E S</span>
+                        </div>
+                        <div class="w-8 h-8 rounded-full border border-brand-gold flex items-center justify-center bg-brand-green p-0.5">
+                            <svg viewBox="0 0 100 100" class="w-6 h-6 text-brand-gold fill-none stroke-current" stroke-width="4">
+                                <path d="M50,42 C50,25 65,25 58,15 C52,5 45,15 48,25 C49,30 50,33 50,42" stroke-linecap="round"></path>
+                                <path d="M50,42 L15,70 C15,70 18,73 22,71 L78,71 C82,73 85,70 85,70 L50,42 Z" stroke-linejoin="round" stroke-linecap="round"></path>
+                                <line x1="28" y1="71" x2="72" y2="71" stroke-width="4"></line>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Owners and contacts -->
+                    <div class="space-y-4 border-l-2 border-brand-gold pl-4 my-4">
+                        <div>
+                            <h4 class="text-white font-bold text-sm tracking-wide">Tushar Chauhan</h4>
+                            <h4 class="text-brand-gold font-semibold text-sm tracking-wide">Aayush Shah</h4>
+                        </div>
+                        <div class="space-y-1.5 text-xs text-gray-300">
+                            <p class="flex items-center gap-2">
+                                <i class="fa-solid fa-phone text-brand-gold"></i> +91 87990 48085
+                            </p>
+                            <p class="flex items-center gap-2">
+                                <i class="fa-solid fa-phone text-brand-gold"></i> +91 63560 33550
+                            </p>
+                            <p class="flex items-center gap-2">
+                                <i class="fa-brands fa-instagram text-brand-gold"></i> @thriftlane_clothes
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card footer details -->
+                    <div class="mt-4 pt-3 border-t border-gray-800 flex justify-between items-center text-[10px] text-gray-400">
+                        <span>New Ranip, Ahmedabad</span>
+                        <span class="text-brand-gold font-semibold">PREMIUM THRIFT WEAR</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRAND PROMISE & FAQs -->
+        <section class="py-16 px-4 md:px-12 max-w-5xl mx-auto">
+            <h2 class="font-serif text-2xl md:text-3xl font-bold text-brand-dark text-center mb-10">Frequently Asked Questions</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-2">
+                    <h3 class="font-bold text-brand-dark flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-brand-gold"></i> T-shirts ka size kya hota hai?
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Humari website par har item ke niche uska exact size (Chest & Length in inches) aur standard size tag (M, L, XL, XXL) likha hota hai taaki aapko perfect fit mile.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-2">
+                    <h3 class="font-bold text-brand-dark flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-brand-gold"></i> Kya yeh kapde sanitized hote hain?
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Haan bilkul! Hum saare thrift clothing ko pehle achhe se premium wash aur high-heat steam sanitize karte hain. Wo pehanne ke liye bilkul clean aur ready hote hain.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-2">
+                    <h3 class="font-bold text-brand-dark flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-brand-gold"></i> Delivery me kitna time lagta hai?
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Ahmedabad me same day ya next day delivery ho jaati hai. Gujarat aur baaki states me shipping me 2-4 working days ka time lagta hai. Tracking ID aapko provide ki jaayegi.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-2">
+                    <h3 class="font-bold text-brand-dark flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-brand-gold"></i> Order kaise place karein?
+                    </h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Aap apni pasandida T-shirts ko cart me add kijiye aur "Order on WhatsApp" button par click karein. Direct message chala jayega, hum confirm karke aapka parcel dispatch kar denge.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PRODUCT DETAIL DIALOG MODAL -->
+    <div id="product-modal" class="fixed inset-0 bg-brand-dark/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl overflow-hidden max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-2 border-brand-gold/30">
+            <div class="relative">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-brand-dark text-white hover:bg-brand-gold hover:text-brand-dark w-10 h-10 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 z-10">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <!-- Image Display Area -->
+                <div class="bg-gray-100 p-6 flex flex-col items-center justify-center relative min-h-[350px]">
+                    <img id="modal-product-img" src="" alt="" class="object-contain max-h-[380px] w-full rounded-2xl">
+                    <!-- Zoom Info Badge -->
+                    <span class="absolute bottom-3 text-[11px] text-gray-500 bg-white/80 px-2.5 py-1 rounded-full"><i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Studio High-Res Image</span>
+                </div>
+                
+                <!-- Information / Purchase Area -->
+                <div class="p-8 space-y-6 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span id="modal-product-tag" class="inline-block bg-brand-green/10 text-brand-green text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Drop Original</span>
+                        <h3 id="modal-product-name" class="font-serif text-2xl md:text-3xl font-bold text-brand-dark">T-shirt Name</h3>
+                        
+                        <div class="flex items-center gap-3">
+                            <span id="modal-product-price" class="text-2xl font-black text-brand-green">₹400</span>
+                            <span class="text-sm text-gray-400 line-through">₹1,299</span>
+                            <span class="text-xs bg-red-100 text-red-700 font-bold px-2 py-0.5 rounded">60% OFF</span>
+                        </div>
+                        
+                        <div class="border-t border-b border-gray-100 py-4 space-y-2.5">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500"><i class="fa-solid fa-arrows-up-down mr-1"></i> Size Available:</span>
+                                <span id="modal-product-size" class="font-bold text-brand-dark">XL (Chest: 46")</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500"><i class="fa-solid fa-shirt mr-1"></i> Quality:</span>
+                                <span class="font-semibold text-brand-green"><i class="fa-solid fa-circle-check"></i> Super Grade-A Thrift</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-500"><i class="fa-solid fa-circle-info mr-1"></i> Material:</span>
+                                <span class="text-gray-700">100% Cotton Oversized</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-800 space-y-1">
+                            <p class="font-bold"><i class="fa-solid fa-circle-exclamation"></i> Single Unique Item Alert!</p>
+                            <p>Yeh pure inventory me ek hi piece hai. Add to cart karke turant checkout karein.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex gap-3">
+                        <button id="modal-add-to-cart-btn" onclick="" class="flex-1 bg-brand-dark hover:bg-brand-green text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <button id="modal-direct-buy-btn" onclick="" class="bg-brand-gold hover:bg-brand-goldDark text-brand-dark font-black p-3 rounded-xl shadow-lg transition-all duration-300 flex items-center justify-center" title="Direct WhatsApp Order">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART SIDE DRAWER PANEL -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-brand-dark/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out" id="cart-drawer-content">
+            <!-- Cart Header -->
+            <div class="bg-brand-dark text-white p-6 border-b border-brand-gold/30 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bag-shopping text-brand-gold text-xl"></i>
+                    <h3 class="font-serif text-lg font-bold">Your Thrift Bag</h3>
+                </div>
+                <button onclick="toggleCart()" class="text-white/80 hover:text-brand-gold transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List Container -->
+            <div id="cart-items-container" class="flex-grow p-6 overflow-y-auto space-y-4">
+                <!-- Cart items will be loaded dynamically here -->
+            </div>
+
+            <!-- Cart Footer Summary & Checkout -->
+            <div class="border-t border-gray-100 p-6 bg-gray-50 space-y-4">
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-bold text-gray-900">₹0</span>
+                </div>
+                <div class="flex justify-between text-sm text-gray-600">
+                    <span>Shipping fee (India wide)</span>
+                    <span class="text-brand-green font-bold">FREE (Thrift Promo)</span>
+                </div>
+                <div class="border-t border-gray-200 pt-3 flex justify-between text-base font-bold text-brand-dark">
+                    <span>Total Bill</span>
+                    <span id="cart-total" class="text-brand-green">₹0</span>
+                </div>
+
+                <!-- Custom WhatsApp Order Form Fields -->
+                <div class="space-y-2 pt-2">
+                    <label class="block text-xs font-bold text-gray-700 uppercase">Customer Name & Address *</label>
+                    <textarea id="checkout-address" placeholder="Apna Naam, Full Address, Pin Code, Phone No. likhein..." rows="2" class="w-full text-xs p-2.5 border border-gray-300 rounded-xl focus:ring-1 focus:ring-brand-gold focus:outline-none"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="checkoutWhatsApp('+918799048085')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Send to Tushar
+                    </button>
+                    <button onclick="checkoutWhatsApp('+916356033550')" class="w-full bg-brand-dark hover:bg-brand-green text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Send to Aayush
+                    </button>
+                </div>
+                <p class="text-[10px] text-gray-400 text-center">Checkout par WhatsApp message open hoga jahan se order click karke confirm ho jayega.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING ACTIONS (WhatsApp Quick Chat & Back to Top) -->
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+        <a href="https://wa.me/918799048085?text=Hello%20Thrift%20Lane!%20I%20visited%20your%20website%20and%20want%20to%20know%20more%20about%20your%20t-shirts." target="_blank" class="w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300" title="Direct WhatsApp Inquiry">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </div>
+
+    <!-- PRESTIGIOUS FOOTER SECTION (Reflecting card visual elements) -->
+    <footer class="bg-brand-dark text-white pt-16 pb-8 px-4 md:px-12 border-t-4 border-brand-gold relative">
+        <div class="absolute top-4 left-4 flex gap-1 opacity-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+        </div>
+        
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-gray-800 pb-12">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full border border-brand-gold flex items-center justify-center bg-brand-green p-0.5">
+                        <svg viewBox="0 0 100 100" class="w-8 h-8 text-brand-gold fill-none stroke-current" stroke-width="4">
+                            <path d="M50,42 C50,25 65,25 58,15 C52,5 45,15 48,25 C49,30 50,33 50,42" stroke-linecap="round"></path>
+                            <path d="M50,42 L15,70 C15,70 18,73 22,71 L78,71 C82,73 85,70 85,70 L50,42 Z" stroke-linejoin="round" stroke-linecap="round"></path>
+                            <line x1="28" y1="71" x2="72" y2="71" stroke-width="4"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg font-bold text-white tracking-wide block">THRIFT LANE</span>
+                        <span class="text-[8px] uppercase tracking-[0.25em] text-brand-gold font-bold block">C L O T H E S</span>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-xs leading-relaxed">
+                    Premium and authentic street style thrift T-shirts hand-collected across various styles, vintage eras, and modern subcultures. 
+                </p>
+                <div class="flex gap-3 pt-2">
+                    <a href="https://instagram.com/thriftlane_clothes" target="_blank" class="w-9 h-9 rounded-full bg-brand-green border border-brand-gold/40 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-300">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="tel:+918799048085" class="w-9 h-9 rounded-full bg-brand-green border border-brand-gold/40 flex items-center justify-center text-brand-gold hover:bg-brand-gold hover:text-brand-dark transition-all duration-300">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Fast Links -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-brand-gold font-bold text-sm tracking-widest uppercase">Quick Menu</h4>
+                <ul class="space-y-2 text-xs text-gray-400">
+                    <li><button onclick="navigate('home')" class="hover:text-white transition-colors text-left">Home Overview</button></li>
+                    <li><button onclick="scrollToProducts()" class="hover:text-white transition-colors text-left">All T-Shirts Collection</button></li>
+                    <li><button onclick="navigate('about')" class="hover:text-white transition-colors text-left">Store & Thrift Story</button></li>
+                    <li><button onclick="navigate('contact')" class="hover:text-white transition-colors text-left">Contact & Business Card Details</button></li>
+                </ul>
+            </div>
+
+            <!-- Owners Desk -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-brand-gold font-bold text-sm tracking-widest uppercase">Owners Contact</h4>
+                <div class="space-y-3 text-xs text-gray-400">
+                    <div>
+                        <span class="text-white font-bold block">Tushar Chauhan</span>
+                        <a href="tel:+918799048085" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-mobile-retro mr-1"></i> +91 87990 48085</a>
+                    </div>
+                    <div>
+                        <span class="text-white font-bold block">Aayush Shah</span>
+                        <a href="tel:+916356033550" class="hover:text-brand-gold transition-colors"><i class="fa-solid fa-mobile-retro mr-1"></i> +91 63560 33550</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Store Details -->
+            <div class="space-y-4">
+                <h4 class="font-serif text-brand-gold font-bold text-sm tracking-widest uppercase">Our Shop Location</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">
+                    <i class="fa-solid fa-location-dot text-brand-gold mr-1"></i> Shop no. 20, Akash Complex, Near Manki circle, New Ranip, Ahmedabad.
+                </p>
+                <!-- QR Code Block as seen on Card -->
+                <div class="flex items-center gap-3 bg-brand-green/30 p-2 rounded-xl border border-brand-gold/20 max-w-[180px]">
+                    <!-- Simulated QR representation -->
+                    <div class="bg-white p-1 rounded">
+                        <div class="w-12 h-12 bg-gray-200 relative flex items-center justify-center">
+                            <i class="fa-solid fa-qrcode text-brand-dark text-3xl"></i>
+                        </div>
+                    </div>
+                    <div class="text-[9px] text-gray-300">
+                        <span class="font-bold text-white block">Scan for Location</span>
+                        Open on map
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-gray-500">
+            <p>© 2026 Thrift Lane Clothes. All Rights Reserved. Built premium for vintage enthusiasts.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:underline">Privacy Policy</a>
+                <span class="text-gray-700">|</span>
+                <a href="#" class="hover:underline">Terms of Thrift Drops</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT LOGIC & PRODUCT DATA INGESTION -->
+    <script>
+        // High Quality Premium Product Array (Mapping your exact uploaded photos)
+        const products = [
+            {
+                id: 1,
+                name: "H-Star Beige Varsity Tee",
+                category: "vintage",
+                image: "WhatsApp Image 2026-05-21 at 11.09.03 AM.jpeg",
+                backImage: "WhatsApp Image 2026-05-21 at 11.09.04 AM.jpeg",
+                price: 499,
+                size: "L (Chest: 44\", Length: 29\")",
+                description: "Beige aesthetic collegiate T-Shirt with embroidered front H-star logo and a massive matching back print. Premium heavy cotton feel.",
+                isExclusive: true
+            },
+            {
+                id: 2,
+                name: "Black Royal Baroque Quarter-Zip",
+                category: "patterned",
+                image: "WhatsApp Image 2026-05-21 at 11.09.05 AM (1).jpeg",
+                price: 599,
+                size: "XL (Chest: 46\", Length: 30\")",
+                description: "Stunning full-patterned dark green-black quarter-zip top with vintage Victorian Baroque scrollwork. Extremely rare archival design.",
+                isExclusive: true
+            },
+            {
+                id: 3,
+                name: "Number 7 Street Graphic Tee",
+                category: "streetwear",
+                image: "WhatsApp Image 2026-05-21 at 11.09.05 AM.jpeg",
+                backImage: "WhatsApp Image 2026-05-21 at 11.09.06 AM (1).jpeg",
+                price: 449,
+                size: "M (Chest: 42\", Length: 28\")",
+                description: "Heavy block panel design with number '7' slash graphic and custom 'Let's Enjoy' chest badge. Back side features 'GXS' street typography.",
+                isExclusive: false
+            },
+            {
+                id: 4,
+                name: "Grey Diamond Monogram Tee",
+                category: "patterned",
+                image: "WhatsApp Image 2026-05-21 at 11.09.07 AM (1).jpeg",
+                price: 499,
+                size: "L (Chest: 44\", Length: 29\")",
+                description: "Subtle premium monogram geometric pattern on cream-white heavy knit. Gives an elevated high-fashion designer look.",
+                isExclusive: true
+            },
+            {
+                id: 5,
+                name: "Red Dragon Art Motif Oversized Tee",
+                category: "streetwear",
+                image: "WhatsApp Image 2026-05-21 at 11.09.08 AM.jpg",
+                price: 549,
+                size: "XXL (Chest: 48\", Length: 31\")",
+                description: "Vibrant red artistic tee with traditional Asian imperial dragon art and gold emblem detail. Absolute showstopper street item.",
+                isExclusive: true
+            }
+        ];
+
+        // Store App States
+        let cart = [];
+        let activeFilter = 'all';
+
+        // Load Products into the Grid
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            document.getElementById('displayed-count').innerText = filtered.length;
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group";
+                
+                // Card badge
+                const badge = product.isExclusive 
+                    ? `<span class="absolute top-4 left-4 bg-brand-gold text-brand-dark text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-lg z-10 shadow-md">Only 1 Piece Left</span>`
+                    : `<span class="absolute top-4 left-4 bg-brand-dark text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg z-10 shadow-md">Premium Drop</span>`;
+
+                card.innerHTML = `
+                    <div class="relative bg-gray-100 h-80 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
+                        ${badge}
+                        <!-- Image Container with Hover Shift effect -->
+                        <img id="prod-img-${product.id}" src="${product.image}" alt="${product.name}" class="object-contain h-full w-full p-4 transition-transform duration-500 group-hover:scale-105">
+                        
+                        <!-- Back Image Toggle overlay if available -->
+                        ${product.backImage ? `
+                        <div class="absolute bottom-4 right-4 bg-white/90 border border-brand-gold/30 hover:bg-brand-gold hover:text-brand-dark text-brand-dark p-2 rounded-lg text-[10px] font-bold transition-all" onclick="event.stopPropagation(); toggleProductImage(${product.id}, '${product.image}', '${product.backImage}')">
+                            <i class="fa-solid fa-rotate mr-1"></i> Flip View
+                        </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="p-6 space-y-3 flex-grow flex flex-col justify-between">
+                        <div class="space-y-1">
+                            <div class="flex justify-between items-start">
+                                <span class="text-[11px] text-gray-400 font-bold uppercase tracking-wider">${product.category} streetwear</span>
+                                <span class="text-xs bg-gray-100 text-gray-700 font-semibold px-2 py-0.5 rounded-md">Size: ${product.size.split(' ')[0]}</span>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-brand-dark group-hover:text-brand-goldDark transition-colors cursor-pointer" onclick="openProductModal(${product.id})">
+                                ${product.name}
+                            </h3>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-xl font-black text-brand-green">₹${product.price}</span>
+                                    <span class="text-xs text-gray-400 line-through">₹1,299</span>
+                                </div>
+                                <span class="text-[11px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded font-bold">Steam Sanitized</span>
+                            </div>
+
+                            <div class="grid grid-cols-5 gap-2">
+                                <button onclick="openProductModal(${product.id})" class="col-span-1 bg-gray-100 hover:bg-gray-200 text-brand-dark p-2.5 rounded-xl transition-all" title="View Details">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                                <button onclick="addToCart(${product.id})" class="col-span-4 bg-brand-dark hover:bg-brand-green text-white font-bold text-xs py-2.5 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-cart-plus"></i> Add to Bag
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Feature Flip image view toggle
+        function toggleProductImage(prodId, frontSrc, backSrc) {
+            const imgElement = document.getElementById(`prod-img-${prodId}`);
+            if (imgElement.src.includes(frontSrc)) {
+                imgElement.src = backSrc;
+            } else {
+                imgElement.src = frontSrc;
+            }
+        }
+
+        // Hero Spotlight Banner auto-updater previewer
+        function changeHeroProduct(idx) {
+            const heroProd = products[idx];
+            if (heroProd) {
+                document.getElementById('hero-shirt-img').src = heroProd.image;
+                document.getElementById('hero-shirt-name').innerText = heroProd.name;
+            }
+        }
+
+        // Scrolling Utility
+        function scrollToProducts() {
+            document.getElementById('shop-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Filter Functionality
+        function filterProducts(category) {
+            activeFilter = category;
+            
+            // Toggle Button Classes
+            const buttons = ['all', 'vintage', 'patterned', 'streetwear'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`btn-filter-${btn}`);
+                if (btn === category) {
+                    el.className = "px-5 py-2 rounded-xl text-xs font-bold transition-all duration-300 bg-brand-dark text-white shadow-sm";
+                } else {
+                    el.className = "px-5 py-2 rounded-xl text-xs font-bold transition-all duration-300 bg-gray-100 text-gray-700 hover:bg-gray-200";
+                }
+            });
+
+            renderProducts(category);
+        }
+
+        // Navigation (Mock transitions)
+        function navigate(dest) {
+            if (dest === 'shop') {
+                scrollToProducts();
+            } else if (dest === 'about' || dest === 'contact') {
+                window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // CART LOGIC
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const drawerContent = document.getElementById('cart-drawer-content');
+            
+            if (drawer.classList.contains('opacity-0')) {
+                // Open drawer
+                drawer.classList.remove('opacity-0', 'pointer-events-none');
+                drawerContent.classList.remove('translate-x-full');
+            } else {
+                // Close drawer
+                drawer.classList.add('opacity-0', 'pointer-events-none');
+                drawerContent.add('translate-x-full');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Check if item is already in cart (since each is a unique piece, warn user)
+            const exists = cart.find(item => item.id === productId);
+            if (exists) {
+                showToast("Yeh unique item pehle se hi aapke cart me hai!");
+                return;
+            }
+
+            cart.push(product);
+            updateCartUI();
+            showToast(`${product.name} bag me add ho gaya!`);
+            
+            // Automatically trigger drawer visual pop to let them see
+            toggleCart();
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            // Count badges
+            document.getElementById('cart-count').innerText = cart.length;
+            
+            // Drawer contents rendering
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
+                        <i class="fa-solid fa-basket-shopping text-gray-300 text-6xl"></i>
+                        <h4 class="font-bold text-gray-600">Aapka bag bilkul khaali hai!</h4>
+                        <p class="text-xs text-gray-400 max-w-xs">Premium thrift items stock se khatam ho rahe hain, jaldi add karein.</p>
+                        <button onclick="toggleCart(); scrollToProducts()" class="bg-brand-gold text-brand-dark font-bold text-xs px-5 py-2.5 rounded-xl shadow-md">Browse Collection</button>
+                    </div>
+                `;
+                document.getElementById('cart-subtotal').innerText = '₹0';
+                document.getElementById('cart-total').innerText = '₹0';
+                return;
+            }
+
+            let subtotal = 0;
+            cart.forEach(item => {
+                subtotal += item.price;
+                const cartItem = document.createElement('div');
+                cartItem.className = "flex items-center gap-4 bg-gray-50 p-3 rounded-2xl border border-gray-100 relative group";
+                cartItem.innerHTML = `
+                    <div class="w-16 h-16 bg-white rounded-lg overflow-hidden flex items-center justify-center border p-1 shrink-0">
+                        <img src="${item.image}" class="object-contain h-full w-full">
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <h5 class="font-serif font-bold text-xs text-brand-dark truncate">${item.name}</h5>
+                        <p class="text-[10px] text-gray-500">Size: ${item.size.split(' ')[0]} (Unique Drop)</p>
+                        <span class="text-sm font-bold text-brand-green">₹${item.price}</span>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="text-gray-400 hover:text-red-500 p-1.5 transition-colors absolute top-2 right-2">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                `;
+                container.appendChild(cartItem);
+            });
+
+            document.getElementById('cart-subtotal').innerText = '₹' + subtotal;
+            document.getElementById('cart-total').innerText = '₹' + subtotal;
+        }
+
+        // WhatsApp Checkout Direct Engine
+        function checkoutWhatsApp(ownerNumber) {
+            if (cart.length === 0) {
+                showToast("Aapka bag khali hai, pehle item add karein.");
+                return;
+            }
+
+            const addressInfo = document.getElementById('checkout-address').value.trim();
+            if (!addressInfo) {
+                showToast("Please apna delivery address aur phone number niche likhein.");
+                return;
+            }
+
+            // Generate WhatsApp formatted text
+            let message = `*✨ THRIFT LANE CLOTHES ORDER ✨*\n\n`;
+            message += `Hello! Mujhe niche diye gaye items order karne hain:\n`;
+            message += `------------------------------------\n`;
+            
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.name}*\n`;
+                message += `   Size: ${item.size}\n`;
+                message += `   Price: ₹${item.price}\n\n`;
+            });
+            
+            message += `------------------------------------\n`;
+            message += `*Total Order Value:* ₹${cart.reduce((acc, item) => acc + item.price, 0)}\n\n`;
+            message += `*📍 Delivery Details:*\n${addressInfo}\n\n`;
+            message += `Please mera parcel confirm kijiye. Thank you!`;
+
+            const encodedMsg = encodeURIComponent(message);
+            // Open direct WhatsApp API
+            const waUrl = `https://wa.me/${ownerNumber.replace('+', '')}?text=${encodedMsg}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // MODAL HANDLERS
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-product-img').src = product.image;
+            document.getElementById('modal-product-name').innerText = product.name;
+            document.getElementById('modal-product-price').innerText = '₹' + product.price;
+            document.getElementById('modal-product-size').innerText = product.size;
+            document.getElementById('modal-product-tag').innerText = `${product.category} exclusive`;
+            
+            // Set dynamic click functions inside modal
+            document.getElementById('modal-add-to-cart-btn').setAttribute('onclick', `addToCart(${product.id}); closeProductModal()`);
+            document.getElementById('modal-direct-buy-btn').setAttribute('onclick', `addToCart(${product.id}); closeProductModal(); toggleCart();`);
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        // Customized Toast Notification System
+        function showToast(text) {
+            // Remove existing toast if visible
+            const existing = document.getElementById('toast-box');
+            if (existing) existing.remove();
+
+            const toast = document.createElement('div');
+            toast.id = 'toast-box';
+            toast.className = "fixed bottom-24 right-6 bg-brand-dark border-2 border-brand-gold text-white text-xs font-semibold px-5 py-3.5 rounded-2xl shadow-2xl z-50 transform translate-y-10 opacity-0 transition-all duration-300 flex items-center gap-2.5 max-w-xs";
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-brand-gold text-base"></i> <span>${text}</span>`;
+            
+            document.body.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 50);
+
+            // Close after 3.5s
+            setTimeout(() => {
+                toast.classList.add('translate-y-10', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // On Load Initialization
+        window.onload = function() {
+            renderProducts();
+            // Start default hero spotlight
+            changeHeroProduct(0);
+        }
+    </script>
+</body>
+</html>
